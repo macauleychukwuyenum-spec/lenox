@@ -14,6 +14,13 @@ export function Navigation() {
   const nav = useRef<HTMLElement>(null)
   const navigate = useNavigate()
   const { hash, pathname } = useLocation()
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 40)
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 40)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
   const active = pathname.startsWith('/properties') ? 'properties' : hash === '#about' ? 'about' : hash === '#services' ? 'services' : hash === '#contact' ? 'contact' : hash === '#properties' || hash === '#featured' ? 'properties' : 'home'
   const linkClass = (name: string) => `nav-link ${active === name ? 'is-active' : ''}`
   const close = () => { setDropdown(false); setMobile(false) }
@@ -30,7 +37,7 @@ export function Navigation() {
   }
   const openSearch = () => { close(); setSearch(''); dialog.current?.showModal() }
   return <>
-    <header className="site-header">
+    <header className={`site-header ${pathname === '/' ? 'home-header' : ''} ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="nav-inner">
         <Link to="/" onClick={close} className="brand-link" aria-label="LENOX Properties home"><Brand /></Link>
         <nav ref={nav} className={`main-nav ${mobile ? 'is-open' : ''}`} aria-label="Main navigation">
