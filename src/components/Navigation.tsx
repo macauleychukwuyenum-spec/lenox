@@ -51,7 +51,6 @@ export function Navigation() {
           <Link className={linkClass('contact')} to="/#contact" onClick={close}>Contact</Link>
         </nav>
         <div className="nav-actions">
-          <button className="icon-button search-button" onClick={openSearch} aria-label="Search properties"><Search size={21} /></button>
           <button className="icon-button menu-button" aria-label={mobile ? 'Close menu' : 'Open menu'} aria-expanded={mobile} onClick={() => setMobile(!mobile)}>{mobile ? <X /> : <Menu />}</button>
         </div>
       </div>
