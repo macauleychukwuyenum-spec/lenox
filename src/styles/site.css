@@ -350,3 +350,9 @@ h1, h2, h3, p { margin: 0; }
 @media (max-width: 680px) {
   .hero .hero-content { padding-block: 100px 65px; }
 }
+
+/* Fill the visible viewport, including on mobile browsers. */
+.hero {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
